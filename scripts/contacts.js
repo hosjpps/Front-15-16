@@ -276,11 +276,14 @@ function saveMessage(messageData) {
 function showSuccessModal(contactData) {
     const modal = document.createElement('div');
     modal.className = 'modal success-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('tabindex', '-1');
     modal.innerHTML = `
         <div class="modal-content">
-            <span class="modal-close">&times;</span>
-            <div class="success-icon">✓</div>
-            <h2>Сообщение отправлено!</h2>
+            <button class="modal-close" aria-label="Закрыть">×</button>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2 id="success-modal-title">Сообщение отправлено!</h2>
             <p>Спасибо, <strong>${contactData.firstName}</strong>!</p>
             <p>Ваше сообщение по теме "<em>${contactData.subject}</em>" получено.</p>
             <p>Я отвечу на адрес <strong>${contactData.email}</strong> в течение 24 часов.</p>
@@ -289,6 +292,7 @@ function showSuccessModal(contactData) {
             </button>
         </div>
     `;
+    modal.setAttribute('aria-labelledby', 'success-modal-title');
     
     document.body.appendChild(modal);
     window.AppUtils.openModal(modal.className.split(' ')[1]);

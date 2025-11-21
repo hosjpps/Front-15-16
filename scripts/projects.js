@@ -248,12 +248,15 @@ function createProjectModal(project) {
     const modal = document.createElement('div');
     modal.className = 'modal';
     modal.id = `project-modal-${project.id}`;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('tabindex', '-1');
     
     modal.innerHTML = `
         <div class="modal-content project-modal-content">
-            <span class="modal-close">&times;</span>
+            <button class="modal-close" aria-label="Закрыть">×</button>
             <div class="modal-header">
-                <h2>${project.title}</h2>
+                <h2 id="project-modal-title-${project.id}">${project.title}</h2>
                 <div class="project-technologies">
                     ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
                 </div>
@@ -285,6 +288,7 @@ function createProjectModal(project) {
             </div>
         </div>
     `;
+    modal.setAttribute('aria-labelledby', `project-modal-title-${project.id}`);
     
     return modal;
 }
